@@ -1,0 +1,894 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Zaunbau Prestl – Glarnerland</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --black:   #0d0d0b;
+      --iron:    #1c1c1a;
+      --steel:   #2e2e2b;
+      --rust:    #c4490c;
+      --rust-lt: #e05a1a;
+      --sand:    #f5f0e8;
+      --chalk:   #faf8f4;
+      --muted:   #8a8880;
+      --gap: clamp(1.5rem, 4vw, 3rem);
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--chalk);
+      color: var(--black);
+      overflow-x: hidden;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 1.25rem var(--gap);
+      background: rgba(13,13,11,0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+    }
+
+    .nav-logo {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.6rem;
+      letter-spacing: 0.12em;
+      color: var(--chalk);
+      text-decoration: none;
+    }
+    .nav-logo span { color: var(--rust); }
+
+    .nav-links { display: flex; gap: 2.2rem; list-style: none; }
+    .nav-links a {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.72rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: rgba(245,240,232,0.6);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--rust-lt); }
+
+    .nav-cta {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.72rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      background: var(--rust);
+      color: #fff;
+      border: none;
+      padding: 0.65rem 1.4rem;
+      cursor: pointer;
+      text-decoration: none;
+      transition: background 0.2s;
+    }
+    .nav-cta:hover { background: var(--rust-lt); }
+
+    /* ── HERO ── */
+    #hero {
+      min-height: 100vh;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      background: var(--black);
+      overflow: hidden;
+    }
+
+    .hero-text {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 8rem var(--gap) 4rem;
+      position: relative;
+    }
+
+    .hero-eyebrow {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.72rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--rust);
+      margin-bottom: 1.5rem;
+      opacity: 0;
+      animation: fadeUp 0.8s 0.2s forwards;
+    }
+
+    h1 {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(4.5rem, 10vw, 9rem);
+      line-height: 0.92;
+      letter-spacing: 0.02em;
+      color: var(--chalk);
+      opacity: 0;
+      animation: fadeUp 0.8s 0.4s forwards;
+    }
+    h1 em { color: var(--rust); font-style: normal; }
+
+    .hero-sub {
+      font-size: 1.05rem;
+      font-weight: 300;
+      color: rgba(245,240,232,0.55);
+      max-width: 30ch;
+      line-height: 1.7;
+      margin-top: 1.8rem;
+      opacity: 0;
+      animation: fadeUp 0.8s 0.6s forwards;
+    }
+
+    .hero-actions {
+      display: flex; gap: 1rem; margin-top: 2.5rem;
+      opacity: 0;
+      animation: fadeUp 0.8s 0.8s forwards;
+    }
+
+    .btn-primary {
+      display: inline-block;
+      font-family: 'DM Mono', monospace;
+      font-size: 0.78rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      background: var(--rust);
+      color: #fff;
+      padding: 1rem 2rem;
+      text-decoration: none;
+      transition: background 0.2s, transform 0.15s;
+    }
+    .btn-primary:hover { background: var(--rust-lt); transform: translateY(-2px); }
+
+    .btn-ghost {
+      display: inline-block;
+      font-family: 'DM Mono', monospace;
+      font-size: 0.78rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      border: 1px solid rgba(245,240,232,0.25);
+      color: rgba(245,240,232,0.7);
+      padding: 1rem 2rem;
+      text-decoration: none;
+      transition: border-color 0.2s, color 0.2s;
+    }
+    .btn-ghost:hover { border-color: var(--rust); color: var(--chalk); }
+
+    .hero-visual {
+      position: relative;
+      overflow: hidden;
+      background: var(--iron);
+    }
+
+    .hero-visual::before {
+      content: '';
+      position: absolute; inset: 0;
+      background:
+        repeating-linear-gradient(
+          90deg,
+          transparent,
+          transparent 39px,
+          rgba(255,255,255,0.03) 39px,
+          rgba(255,255,255,0.03) 40px
+        ),
+        repeating-linear-gradient(
+          0deg,
+          transparent,
+          transparent 39px,
+          rgba(255,255,255,0.03) 39px,
+          rgba(255,255,255,0.03) 40px
+        );
+      z-index: 1;
+    }
+
+    .hero-visual-content {
+      position: absolute; inset: 0; z-index: 2;
+      display: flex; flex-direction: column; justify-content: flex-end;
+      padding: 3rem;
+    }
+
+    .big-stat {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(6rem, 14vw, 14rem);
+      line-height: 1;
+      color: var(--rust);
+      opacity: 0.15;
+      user-select: none;
+      position: absolute;
+      top: 50%; left: 50%;
+      transform: translate(-50%, -50%);
+    }
+
+    .hero-tags {
+      display: flex; flex-wrap: wrap; gap: 0.5rem;
+    }
+    .tag {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.68rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 0.45rem 0.9rem;
+      border: 1px solid rgba(255,255,255,0.12);
+      color: rgba(245,240,232,0.5);
+    }
+
+    /* ── LEISTUNGEN ── */
+    #leistungen {
+      padding: clamp(5rem, 10vw, 9rem) var(--gap);
+      background: var(--chalk);
+    }
+
+    .section-header {
+      display: flex; align-items: flex-end; justify-content: space-between;
+      margin-bottom: 4rem;
+      gap: 2rem;
+    }
+
+    .section-label {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.72rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--rust);
+      margin-bottom: 0.75rem;
+    }
+
+    h2 {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(2.8rem, 6vw, 5rem);
+      letter-spacing: 0.03em;
+      line-height: 1;
+      color: var(--black);
+    }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1px;
+      background: rgba(0,0,0,0.08);
+    }
+
+    .service-card {
+      background: var(--chalk);
+      padding: 2.5rem;
+      position: relative;
+      overflow: hidden;
+      transition: background 0.3s;
+    }
+    .service-card::after {
+      content: '';
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      height: 3px;
+      background: var(--rust);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.3s;
+    }
+    .service-card:hover { background: var(--sand); }
+    .service-card:hover::after { transform: scaleX(1); }
+
+    .service-number {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.7rem;
+      letter-spacing: 0.15em;
+      color: var(--muted);
+      margin-bottom: 1.5rem;
+    }
+
+    .service-icon {
+      width: 48px; height: 48px;
+      margin-bottom: 1.25rem;
+      color: var(--rust);
+    }
+
+    .service-card h3 {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.8rem;
+      letter-spacing: 0.05em;
+      color: var(--black);
+      margin-bottom: 0.75rem;
+    }
+
+    .service-card p {
+      font-size: 0.88rem;
+      font-weight: 300;
+      color: rgba(13,13,11,0.6);
+      line-height: 1.7;
+    }
+
+    /* ── REFERENZEN ── */
+    #referenzen {
+      padding: clamp(5rem, 10vw, 9rem) var(--gap);
+      background: var(--iron);
+    }
+
+    #referenzen .section-label { color: var(--rust); }
+    #referenzen h2 { color: var(--chalk); }
+    #referenzen .section-header { border-bottom: 1px solid rgba(255,255,255,0.08); padding-bottom: 2rem; }
+
+    .ref-list {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1px;
+      background: rgba(255,255,255,0.05);
+      margin-top: 1px;
+    }
+
+    .ref-item {
+      background: var(--iron);
+      padding: 2rem 2.5rem;
+      display: grid;
+      grid-template-columns: auto 1fr auto;
+      align-items: center;
+      gap: 1.5rem;
+      transition: background 0.2s;
+      cursor: default;
+    }
+    .ref-item:hover { background: var(--steel); }
+
+    .ref-location {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.68rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--rust);
+      white-space: nowrap;
+    }
+
+    .ref-title {
+      font-size: 0.9rem;
+      font-weight: 400;
+      color: rgba(245,240,232,0.75);
+    }
+
+    .ref-arrow {
+      color: rgba(245,240,232,0.2);
+      font-size: 1.1rem;
+      transition: color 0.2s, transform 0.2s;
+    }
+    .ref-item:hover .ref-arrow { color: var(--rust); transform: translateX(4px); }
+
+    /* ── ÜBER UNS ── */
+    #ueber {
+      padding: clamp(5rem, 10vw, 9rem) var(--gap);
+      background: var(--chalk);
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5rem;
+      align-items: center;
+    }
+
+    .about-text p {
+      font-size: 1rem;
+      font-weight: 300;
+      color: rgba(13,13,11,0.65);
+      line-height: 1.85;
+      margin-bottom: 1.25rem;
+    }
+
+    .stats-block {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2px;
+      background: rgba(0,0,0,0.06);
+    }
+
+    .stat-item {
+      background: var(--chalk);
+      padding: 2.5rem;
+    }
+
+    .stat-num {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 3.5rem;
+      color: var(--rust);
+      line-height: 1;
+    }
+
+    .stat-label {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.68rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-top: 0.4rem;
+    }
+
+    /* ── KONTAKT ── */
+    #kontakt {
+      padding: clamp(5rem, 10vw, 9rem) var(--gap);
+      background: var(--black);
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5rem;
+      align-items: center;
+    }
+
+    #kontakt .section-label { color: var(--rust); }
+    #kontakt h2 { color: var(--chalk); }
+
+    .contact-info { margin-top: 2.5rem; }
+
+    .contact-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 1.25rem;
+      padding: 1.5rem 0;
+      border-bottom: 1px solid rgba(255,255,255,0.07);
+    }
+
+    .contact-row-label {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.68rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--muted);
+      width: 80px;
+      flex-shrink: 0;
+      padding-top: 2px;
+    }
+
+    .contact-row-val {
+      font-size: 0.95rem;
+      color: rgba(245,240,232,0.8);
+      line-height: 1.6;
+    }
+    .contact-row-val a { color: inherit; text-decoration: none; }
+    .contact-row-val a:hover { color: var(--rust-lt); }
+
+    .contact-form { display: flex; flex-direction: column; gap: 1rem; }
+
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+
+    .form-group { display: flex; flex-direction: column; gap: 0.4rem; }
+    .form-group label {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.65rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+    .form-group input,
+    .form-group textarea,
+    .form-group select {
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.1);
+      color: var(--chalk);
+      padding: 0.9rem 1rem;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.88rem;
+      outline: none;
+      transition: border-color 0.2s;
+      resize: none;
+    }
+    .form-group input::placeholder,
+    .form-group textarea::placeholder { color: rgba(245,240,232,0.25); }
+    .form-group input:focus,
+    .form-group textarea:focus,
+    .form-group select:focus { border-color: var(--rust); }
+    .form-group select { cursor: pointer; }
+    .form-group select option { background: var(--iron); }
+    .form-group textarea { min-height: 130px; }
+
+    .btn-submit {
+      align-self: flex-start;
+      font-family: 'DM Mono', monospace;
+      font-size: 0.78rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      background: var(--rust);
+      color: #fff;
+      border: none;
+      padding: 1rem 2.2rem;
+      cursor: pointer;
+      transition: background 0.2s;
+      margin-top: 0.5rem;
+    }
+    .btn-submit:hover { background: var(--rust-lt); }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--black);
+      border-top: 1px solid rgba(255,255,255,0.06);
+      padding: 2rem var(--gap);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .footer-logo {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.2rem;
+      letter-spacing: 0.12em;
+      color: rgba(245,240,232,0.4);
+    }
+    .footer-logo span { color: var(--rust); opacity: 0.8; }
+
+    .footer-copy {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.65rem;
+      letter-spacing: 0.1em;
+      color: rgba(245,240,232,0.25);
+    }
+
+    .footer-links { display: flex; gap: 1.5rem; }
+    .footer-links a {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.65rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: rgba(245,240,232,0.3);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+    .footer-links a:hover { color: var(--rust); }
+
+    /* ── SCROLL REVEAL ── */
+    .reveal {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 0.7s, transform 0.7s;
+    }
+    .reveal.visible { opacity: 1; transform: none; }
+
+    /* ── ANIMATIONS ── */
+    @keyframes fadeUp {
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 900px) {
+      #hero { grid-template-columns: 1fr; }
+      .hero-visual { min-height: 40vh; }
+      .services-grid { grid-template-columns: 1fr; }
+      .ref-list { grid-template-columns: 1fr; }
+      #ueber { grid-template-columns: 1fr; gap: 3rem; }
+      #kontakt { grid-template-columns: 1fr; gap: 3rem; }
+      .form-row { grid-template-columns: 1fr; }
+      .nav-links { display: none; }
+    }
+
+    /* Thin decorative line */
+    .divider {
+      height: 1px;
+      background: linear-gradient(90deg, var(--rust) 0%, transparent 60%);
+      margin: 2rem 0;
+      opacity: 0.4;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <a class="nav-logo" href="#hero">PRESTL<span>.</span></a>
+    <ul class="nav-links">
+      <li><a href="#leistungen">Leistungen</a></li>
+      <li><a href="#referenzen">Referenzen</a></li>
+      <li><a href="#ueber">Über uns</a></li>
+      <li><a href="#kontakt">Kontakt</a></li>
+    </ul>
+    <a class="nav-cta" href="#kontakt">Offerte anfragen</a>
+  </nav>
+
+  <!-- HERO -->
+  <section id="hero">
+    <div class="hero-text">
+      <p class="hero-eyebrow">Haslen GL · Schweiz · Seit 2020</p>
+      <h1>Zaun<em>bau</em><br>Pre<em>stl</em></h1>
+      <p class="hero-sub">Zäune, Sichtschutz und Stahlkonstruktionen nach Mass — präzise gefertigt und fachgerecht montiert im Glarnerland.</p>
+      <div class="hero-actions">
+        <a class="btn-primary" href="#referenzen">Referenzen ansehen</a>
+        <a class="btn-ghost" href="#kontakt">Offerte anfragen</a>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="big-stat">Z.</div>
+      <div class="hero-visual-content">
+        <div class="hero-tags">
+          <span class="tag">Zaunbau</span>
+          <span class="tag">Stahlbau</span>
+          <span class="tag">Sichtschutz</span>
+          <span class="tag">Konstruktion</span>
+          <span class="tag">Made in CH</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- LEISTUNGEN -->
+  <section id="leistungen">
+    <div class="section-header reveal">
+      <div>
+        <p class="section-label">Leistungen</p>
+        <h2>Was wir<br>fertigen</h2>
+      </div>
+    </div>
+
+    <div class="services-grid">
+      <div class="service-card reveal">
+        <p class="service-number">01 —</p>
+        <svg class="service-icon" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.5">
+          <rect x="6" y="8" width="36" height="32" rx="1"/>
+          <line x1="14" y1="8" x2="14" y2="40"/>
+          <line x1="24" y1="8" x2="24" y2="40"/>
+          <line x1="34" y1="8" x2="34" y2="40"/>
+          <line x1="6" y1="20" x2="42" y2="20"/>
+          <line x1="6" y1="32" x2="42" y2="32"/>
+        </svg>
+        <h3>Zaunbau</h3>
+        <p>Holzzäune aus einheimischer Lärche, Stahl-Doppelstabmatten oder Kombinationslösungen — normgerecht, langlebig und auf das Grundstück abgestimmt.</p>
+      </div>
+
+      <div class="service-card reveal">
+        <p class="service-number">02 —</p>
+        <svg class="service-icon" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.5">
+          <path d="M8 40 L8 12 L24 6 L40 12 L40 40"/>
+          <rect x="16" y="24" width="16" height="16"/>
+          <line x1="8" y1="20" x2="40" y2="20"/>
+        </svg>
+        <h3>Sichtschutz</h3>
+        <p>WPC, Stahl oder Glas — wir fertigen und montieren Sichtschutzlösungen, die dauerhaft funktionieren und sich ins Erscheinungsbild der Liegenschaft einfügen.</p>
+      </div>
+
+      <div class="service-card reveal">
+        <p class="service-number">03 —</p>
+        <svg class="service-icon" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.5">
+          <polyline points="8,40 8,10 20,10 20,22 32,22 32,10 40,10 40,40"/>
+          <line x1="8" y1="40" x2="40" y2="40"/>
+        </svg>
+        <h3>Stahlbau</h3>
+        <p>Absturzsicherungen, Treppengeländer und Handläufe nach geltenden Normen — entwickelt, gefertigt und montiert. Auf Wunsch übernehmen wir das Baubewilligungsverfahren.</p>
+      </div>
+
+      <div class="service-card reveal">
+        <p class="service-number">04 —</p>
+        <svg class="service-icon" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.5">
+          <circle cx="24" cy="24" r="10"/>
+          <line x1="24" y1="6" x2="24" y2="14"/>
+          <line x1="24" y1="34" x2="24" y2="42"/>
+          <line x1="6" y1="24" x2="14" y2="24"/>
+          <line x1="34" y1="24" x2="42" y2="24"/>
+        </svg>
+        <h3>Balkonsanierung</h3>
+        <p>Ersatz oder Anpassung bestehender Balkongeländer aus Holz, Stahl oder Glas — inklusive Prüfung nach aktuellen Sicherheitsvorschriften und Baubewilligung bei Bedarf.</p>
+      </div>
+
+      <div class="service-card reveal">
+        <p class="service-number">05 —</p>
+        <svg class="service-icon" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.5">
+          <polyline points="6,38 16,20 28,30 38,10"/>
+          <circle cx="38" cy="10" r="3"/>
+        </svg>
+        <h3>Sonderkonstruktionen</h3>
+        <p>Wenn Standardlösungen nicht passen, entwickeln wir die passende Konstruktion — von der Planung über die Fertigung bis zur Montage, alles aus einer Hand.</p>
+      </div>
+
+      <div class="service-card reveal">
+        <p class="service-number">06 —</p>
+        <svg class="service-icon" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.5">
+          <path d="M10 38 C10 38 10 10 24 10 C38 10 38 38 38 38"/>
+          <line x1="6" y1="38" x2="42" y2="38"/>
+          <line x1="24" y1="10" x2="24" y2="38"/>
+        </svg>
+        <h3>Pergola & Terrasse</h3>
+        <p>Sanierung oder Ersatz von Pergolen und Holzterrassen — mit Aluminium-Hohlprofilen, WPC-Paneelen und einer Materialgarantie von bis zu 15 Jahren.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- REFERENZEN -->
+  <section id="referenzen">
+    <div class="section-header reveal">
+      <div>
+        <p class="section-label">Referenzen</p>
+        <h2>Abgeschlossene<br>Projekte</h2>
+      </div>
+    </div>
+
+    <div class="ref-list">
+      <div class="ref-item reveal">
+        <span class="ref-location">Linthal GL</span>
+        <span class="ref-title">Absturzsicherung Strommasten — Konzept, Fertigung &amp; Montage</span>
+        <span class="ref-arrow">→</span>
+      </div>
+      <div class="ref-item reveal">
+        <span class="ref-location">Gossau SG</span>
+        <span class="ref-title">Zaunersatz mit gebogenem Verlauf</span>
+        <span class="ref-arrow">→</span>
+      </div>
+      <div class="ref-item reveal">
+        <span class="ref-location">Glarus GL</span>
+        <span class="ref-title">Palisadenzaun aus einheimischer Lärche, weiss lackiert</span>
+        <span class="ref-arrow">→</span>
+      </div>
+      <div class="ref-item reveal">
+        <span class="ref-location">Rorbas</span>
+        <span class="ref-title">Pergola-Erneuerung mit Aluminium &amp; WPC-Wand (15J. Garantie)</span>
+        <span class="ref-arrow">→</span>
+      </div>
+      <div class="ref-item reveal">
+        <span class="ref-location">Rorbas</span>
+        <span class="ref-title">Stahltreppe Garten &amp; Schuhregal nach Mass aus Stahl</span>
+        <span class="ref-arrow">→</span>
+      </div>
+      <div class="ref-item reveal">
+        <span class="ref-location">Horgen</span>
+        <span class="ref-title">Balkonverglasung — Sicherheitsglas für erhöhten Kinderschutz</span>
+        <span class="ref-arrow">→</span>
+      </div>
+      <div class="ref-item reveal">
+        <span class="ref-location">Fällanden</span>
+        <span class="ref-title">Absturzsicherung Innen &amp; Aussen mit Edelstahl / Sicherheitsglas</span>
+        <span class="ref-arrow">→</span>
+      </div>
+      <div class="ref-item reveal">
+        <span class="ref-location">Zürich</span>
+        <span class="ref-title">Aussenstahltreppe mit demontierbarem Handlauf, feuerverzinkt</span>
+        <span class="ref-arrow">→</span>
+      </div>
+      <div class="ref-item reveal">
+        <span class="ref-location">Wetzikon</span>
+        <span class="ref-title">Massgeschneiderte Stahlhalterung für 30 kg Kristall</span>
+        <span class="ref-arrow">→</span>
+      </div>
+      <div class="ref-item reveal">
+        <span class="ref-location">Rapperswil</span>
+        <span class="ref-title">WPC-Sichtschutz mit handgefertigten Stahlstützen &amp; Gartentor</span>
+        <span class="ref-arrow">→</span>
+      </div>
+      <div class="ref-item reveal">
+        <span class="ref-location">Mitlödi GL</span>
+        <span class="ref-title">Katzenausbruchsicherer Garten + adaptives Katzennetz</span>
+        <span class="ref-arrow">→</span>
+      </div>
+      <div class="ref-item reveal">
+        <span class="ref-location">Birmenstorf</span>
+        <span class="ref-title">Neue Holzterrasse mit Absturzsicherung</span>
+        <span class="ref-arrow">→</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ÜBER UNS -->
+  <section id="ueber">
+    <div class="about-text">
+      <p class="section-label reveal">Unternehmen</p>
+      <h2 class="reveal">Präzision aus<br>dem Glarn&shy;erland</h2>
+      <div class="divider reveal"></div>
+      <p class="reveal">Zaunbau Prestl ist ein Fachbetrieb mit Sitz in Haslen GL. Wir planen, fertigen und montieren Zäune, Geländer, Sichtschutz und Stahlkonstruktionen nach Mass — für Privatliegenschaften und Gewerbebetriebe in der ganzen Deutschschweiz.</p>
+      <p class="reveal">Wir verwenden einheimisches Material, arbeiten nach geltenden Schweizer Normen und übernehmen auf Wunsch das gesamte Baubewilligungsverfahren. Keine Subunternehmer, keine langen Wartezeiten — direkte Kommunikation vom ersten Gespräch bis zur Abnahme.</p>
+      <p class="reveal">Solide Arbeit. Klare Aussagen. <strong>Glarnerland.</strong></p>
+    </div>
+
+    <div class="stats-block">
+      <div class="stat-item reveal">
+        <div class="stat-num">30+</div>
+        <div class="stat-label">Abgeschlossene Projekte</div>
+      </div>
+      <div class="stat-item reveal">
+        <div class="stat-num">100%</div>
+        <div class="stat-label">Fertigung nach Mass</div>
+      </div>
+      <div class="stat-item reveal">
+        <div class="stat-num">CH</div>
+        <div class="stat-label">Schweizer Material</div>
+      </div>
+      <div class="stat-item reveal">
+        <div class="stat-num">15J</div>
+        <div class="stat-label">WPC-Garantie</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- KONTAKT -->
+  <section id="kontakt">
+    <div class="contact-left">
+      <p class="section-label reveal">Kontakt</p>
+      <h2 class="reveal">Projekt<br>besprechen</h2>
+      <div class="contact-info reveal">
+        <div class="contact-row">
+          <span class="contact-row-label">Adresse</span>
+          <span class="contact-row-val">Zaunbau Prestl<br>Dorfstrasse 94<br>CH-8773 Haslen GL</span>
+        </div>
+        <div class="contact-row">
+          <span class="contact-row-label">Telefon</span>
+          <span class="contact-row-val"><a href="tel:+41767599333">+41 (0)76 759 93 33</a></span>
+        </div>
+        <div class="contact-row">
+          <span class="contact-row-label">E-Mail</span>
+          <span class="contact-row-val"><a href="mailto:info@prestl.ch">info@prestl.ch</a></span>
+        </div>
+        <div class="contact-row">
+          <span class="contact-row-label">Region</span>
+          <span class="contact-row-val">Glarnerland, Zürich,<br>Ostschweiz &amp; Zentralschweiz</span>
+        </div>
+      </div>
+    </div>
+
+    <form class="contact-form reveal" onsubmit="handleSubmit(event)">
+      <div class="form-row">
+        <div class="form-group">
+          <label for="name">Name</label>
+          <input type="text" id="name" placeholder="Vor- und Nachname" required />
+        </div>
+        <div class="form-group">
+          <label for="email">E-Mail-Adresse</label>
+          <input type="email" id="email" placeholder="max@beispiel.ch" required />
+        </div>
+      </div>
+      <div class="form-group">
+        <label for="leistung">Bereich</label>
+        <select id="leistung">
+          <option value="">Bitte wählen…</option>
+          <option>Zaunbau</option>
+          <option>Sichtschutz</option>
+          <option>Stahlbau / Absturzsicherung</option>
+          <option>Balkongeländer</option>
+          <option>Pergola / Terrasse</option>
+          <option>Sonderkonstruktion</option>
+          <option>Anderes</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label for="msg">Projektbeschreibung</label>
+        <textarea id="msg" placeholder="Kurze Beschreibung des Vorhabens — Standort, ungefähre Masse, allfällige Besonderheiten." required></textarea>
+      </div>
+      <button type="submit" class="btn-submit">Anfrage senden →</button>
+    </form>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <span class="footer-logo">PRESTL<span>.</span></span>
+    <span class="footer-copy">© 2020–2026 Zaunbau Prestl · Alle Rechte vorbehalten</span>
+    <div class="footer-links">
+      <a href="#">Impressum</a>
+      <a href="#">Datenschutz</a>
+    </div>
+  </footer>
+
+  <script>
+    // Scroll reveal
+    const reveals = document.querySelectorAll('.reveal');
+    const io = new IntersectionObserver(entries => {
+      entries.forEach((e, i) => {
+        if (e.isIntersecting) {
+          setTimeout(() => e.target.classList.add('visible'), i * 60);
+          io.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.1 });
+    reveals.forEach(el => io.observe(el));
+
+    // Form submit demo
+    function handleSubmit(e) {
+      e.preventDefault();
+      const btn = e.target.querySelector('.btn-submit');
+      btn.textContent = 'Anfrage eingegangen ✓';
+      btn.style.background = '#2d7a3a';
+      setTimeout(() => {
+        btn.textContent = 'Anfrage senden →';
+        btn.style.background = '';
+        e.target.reset();
+      }, 3000);
+    }
+
+    // Subtle nav scroll effect
+    const nav = document.querySelector('nav');
+    window.addEventListener('scroll', () => {
+      nav.style.borderBottomColor = window.scrollY > 60
+        ? 'rgba(196,73,12,0.25)'
+        : 'rgba(255,255,255,0.06)';
+    });
+  </script>
+</body>
+</html>
